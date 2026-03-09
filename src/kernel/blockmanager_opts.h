@@ -17,6 +17,10 @@ namespace kernel {
 
 static constexpr bool DEFAULT_XOR_BLOCKSDIR{true};
 
+//! Default prune target in MiB. 2 GiB provides comfortable headroom for
+//! Lightning (LND) block rescans while keeping disk usage minimal.
+static constexpr int64_t DEFAULT_PRUNE_TARGET_MiB{2048};
+
 /**
  * An options struct for `BlockManager`, more ergonomically referred to as
  * `BlockManager::Options` due to the using-declaration in `BlockManager`.
@@ -24,7 +28,7 @@ static constexpr bool DEFAULT_XOR_BLOCKSDIR{true};
 struct BlockManagerOpts {
     const CChainParams& chainparams;
     bool use_xor{DEFAULT_XOR_BLOCKSDIR};
-    uint64_t prune_target{0};
+    uint64_t prune_target{uint64_t(DEFAULT_PRUNE_TARGET_MiB) * 1024 * 1024};
     int64_t prune_target_during_init{-1};
     bool fast_prune{false};
     const fs::path blocks_dir;

@@ -283,7 +283,7 @@ bool Intro::showIfNeeded(std::unique_ptr<Intro>& intro)
         /* If current default data directory does not exist, let the user choose one */
         intro = std::make_unique<Intro>(nullptr, Params().AssumedBlockchainSize(), Params().AssumedChainStateSize());
         intro->setDataDirectory(dataDir);
-        intro->setWindowIcon(QIcon(QStringLiteral(":icons/bitcoin")));
+        intro->setWindowIcon(QIcon(QStringLiteral(":icons/nits")));
 
         while(true)
         {
@@ -339,7 +339,7 @@ void Intro::setStatus(int status, const QString &message, quint64 bytesAvailable
     } else {
         m_bytes_available = bytesAvailable;
         if (ui->prune->isEnabled() && m_prune_checkbox_is_default) {
-            ui->prune->setChecked(m_bytes_available < (m_blockchain_size_gb + m_chain_state_size_gb + 10) * GB_BYTES);
+            ui->prune->setChecked(true);
         }
         UpdateFreeSpaceLabel();
     }

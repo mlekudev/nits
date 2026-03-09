@@ -86,26 +86,26 @@ set(EXTRA_ICON_SPECS
 )
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
-  set(bitcoin_svg "res/src/bitcoin-mac.svg")
+  set(nits_svg "res/src/nits-mac.svg")
 else()
-  set(bitcoin_svg "res/src/bitcoin.svg")
+  set(nits_svg "res/src/nits.svg")
 endif()
 
 set(ICON_SPECS ${ICO_SPECS} ${ICNS_SPECS} ${EXTRA_ICON_SPECS})
 list(REMOVE_DUPLICATES ICON_SPECS)
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/${ICON_PATH}")
 foreach(size IN LISTS ICON_SPECS)
-  set(png "${ICON_PATH}/bitcoin${size}.png")
+  set(png "${ICON_PATH}/nits${size}.png")
   add_custom_command(
     OUTPUT ${png}
-    COMMAND "${RSVG_CONVERT}" -f png -d ${size} -p ${size} --output "${png}" "${CMAKE_CURRENT_SOURCE_DIR}/${bitcoin_svg}"
-    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${bitcoin_svg}"
-    COMMENT "Generating ${png} from ${bitcoin_svg}"
+    COMMAND "${RSVG_CONVERT}" -f png -d ${size} -p ${size} --output "${png}" "${CMAKE_CURRENT_SOURCE_DIR}/${nits_svg}"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${nits_svg}"
+    COMMENT "Generating ${png} from ${nits_svg}"
     VERBATIM
   )
 
   # NOTE: ImageMagick will never convert transparent PNGs to 8-bit ICOs, but GIF is fine
-  set(gif "${ICON_PATH}/bitcoin${size}d8.gif")
+  set(gif "${ICON_PATH}/nits${size}d8.gif")
   add_custom_command(
     OUTPUT ${gif}
     COMMAND "${IMAGEMAGICK_CONVERT}" "${png}" -colors 256 -channel A -threshold 50% "${gif}"
@@ -115,43 +115,43 @@ foreach(size IN LISTS ICON_SPECS)
   )
 endforeach()
 
-set(bitcoin_icns "${ICON_PATH}/bitcoin.icns")
+set(nits_icns "${ICON_PATH}/nits.icns")
 set(ICNS_SRC_FILES ${ICNS_SPECS})
-list(TRANSFORM ICNS_SRC_FILES PREPEND "${ICON_PATH}/bitcoin")
+list(TRANSFORM ICNS_SRC_FILES PREPEND "${ICON_PATH}/nits")
 list(TRANSFORM ICNS_SRC_FILES APPEND ".png")
 add_custom_command(
-  OUTPUT "${bitcoin_icns}"
-  COMMAND "${PNG2ICNS}" "${bitcoin_icns}" ${ICNS_SRC_FILES}
+  OUTPUT "${nits_icns}"
+  COMMAND "${PNG2ICNS}" "${nits_icns}" ${ICNS_SRC_FILES}
   DEPENDS ${ICNS_SRC_FILES}
-  COMMENT "Generating ${bitcoin_icns} from individual images"
+  COMMENT "Generating ${nits_icns} from individual images"
   VERBATIM
 )
-add_custom_target(generate_icns DEPENDS "${bitcoin_icns}")
+add_custom_target(generate_icns DEPENDS "${nits_icns}")
 
-set(bitcoin_ico "${ICON_PATH}/bitcoin.ico")
+set(nits_ico "${ICON_PATH}/nits.ico")
 set(ICO_SRC_FILES ${ICO_SPECS})
-list(TRANSFORM ICO_SRC_FILES PREPEND "${ICON_PATH}/bitcoin")
+list(TRANSFORM ICO_SRC_FILES PREPEND "${ICON_PATH}/nits")
 list(TRANSFORM ICO_SRC_FILES APPEND ".png")
-list(PREPEND ICO_SRC_FILES "${ICON_PATH}/bitcoin32d8.gif")
+list(PREPEND ICO_SRC_FILES "${ICON_PATH}/nits32d8.gif")
 add_custom_command(
-  OUTPUT "${bitcoin_ico}"
-  COMMAND "${IMAGEMAGICK_CONVERT}" ${ICO_SRC_FILES} "${bitcoin_ico}"
+  OUTPUT "${nits_ico}"
+  COMMAND "${IMAGEMAGICK_CONVERT}" ${ICO_SRC_FILES} "${nits_ico}"
   DEPENDS ${ICO_SRC_FILES}
-  COMMENT "Generating ${bitcoin_ico} from individual images"
+  COMMENT "Generating ${nits_ico} from individual images"
   VERBATIM
 )
-set(testnet_ico "${ICON_PATH}/bitcoin_testnet.ico")
+set(testnet_ico "${ICON_PATH}/nits_testnet.ico")
 add_custom_command(
   OUTPUT "${testnet_ico}"
-  COMMAND "${IMAGEMAGICK_CONVERT}" ${bitcoin_ico} -modulate 100,100,138.9 -colorspace HSL -channel G -evaluate subtract "11.76%" +channel -colorspace sRGB "${testnet_ico}"
-  DEPENDS ${bitcoin_ico}
-  COMMENT "Generating ${testnet_ico} from ${bitcoin_ico}"
+  COMMAND "${IMAGEMAGICK_CONVERT}" ${nits_ico} -modulate 100,100,138.9 -colorspace HSL -channel G -evaluate subtract "11.76%" +channel -colorspace sRGB "${testnet_ico}"
+  DEPENDS ${nits_ico}
+  COMMENT "Generating ${testnet_ico} from ${nits_ico}"
   VERBATIM
 )
-add_custom_target(generate_ico DEPENDS "${bitcoin_ico}" "${testnet_ico}")
+add_custom_target(generate_ico DEPENDS "${nits_ico}" "${testnet_ico}")
 
-set(logo_svg "res/src/bitcoinknots-logo.svg")
-set(png "${ICON_PATH}/bitcoinknots-logo.png")
+set(logo_svg "res/src/nits-logo.svg")
+set(png "${ICON_PATH}/nits-logo.png")
 set(size 960)
 add_custom_command(
   OUTPUT ${png}
@@ -161,7 +161,7 @@ add_custom_command(
   VERBATIM
 )
 
-set(nsis_wizard_input "${ICON_PATH}/bitcoin290.png")
+set(nsis_wizard_input "${ICON_PATH}/nits290.png")
 set(nsis_wizard_bmp "${ICON_PATH}/nsis-wizard.bmp")
 add_custom_command(
   OUTPUT "${nsis_wizard_bmp}"
@@ -398,6 +398,7 @@ add_executable(bitcoin-qt
   main.cpp
   ../init/bitcoin-qt.cpp
 )
+set_target_properties(bitcoin-qt PROPERTIES OUTPUT_NAME nits-qt)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Darwin")
   add_dependencies(bitcoin-qt generate_ico)
@@ -425,6 +426,7 @@ if(WITH_MULTIPROCESS)
     main.cpp
     ../init/bitcoin-gui.cpp
   )
+  set_target_properties(bitcoin-gui PROPERTIES OUTPUT_NAME nits-gui)
   target_link_libraries(bitcoin-gui
     core_interface
     bitcoinqt

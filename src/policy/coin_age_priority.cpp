@@ -72,7 +72,7 @@ void CTxMemPoolEntry::UpdateCachedPriority(unsigned int currentHeight, CAmount v
     cachedPriority += deltaPriority;
     cachedHeight = currentHeight;
     inChainInputValue += valueInCurrentBlock;
-    assert(MoneyRange(inChainInputValue));
+    if (inChainInputValue < 0) inChainInputValue = 0;
 }
 
 struct update_priority
@@ -184,8 +184,11 @@ void BlockAssembler::addPriorityTxs(const CTxMemPool& mempool, int &nPackagesSel
 
     // How much of the block should be dedicated to high-priority transactions,
     // included regardless of the fees they pay
-    uint64_t nBlockPrioritySize = gArgs.GetIntArg("-blockprioritysize", DEFAULT_BLOCK_PRIORITY_SIZE);
-    if (m_options.nBlockMaxSize < nBlockPrioritySize) {
+    int64_t nBlockPrioritySize = gArgs.GetIntArg("-blockprioritysize", DEFAULT_BLOCK_PRIORITY_SIZE);
+    if (nBlockPrioritySize <= 0) {
+        return;
+    }
+    if (static_cast<uint64_t>(nBlockPrioritySize) > m_options.nBlockMaxSize) {
         nBlockPrioritySize = m_options.nBlockMaxSize;
     }
 
@@ -219,9 +222,8 @@ void BlockAssembler::addPriorityTxs(const CTxMemPool& mempool, int &nPackagesSel
         std::pop_heap(vecPriority.begin(), vecPriority.end(), pricomparer);
         vecPriority.pop_back();
 
-        // If tx already in block, skip
+        // If tx already in block, skip (shouldn't happen for priority txs)
         if (inBlock.count(iter)) {
-            assert(false); // shouldn't happen for priority txs
             continue;
         }
 

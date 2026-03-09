@@ -161,13 +161,13 @@ static common::SettingsValue PruneSettingFromMiB(Qt::CheckState prune_enabled, i
 static bool PruneEnabled(const common::SettingsValue& prune_setting)
 {
     // -prune=1 setting is manual pruning mode, so disabled for purposes of the gui
-    return SettingToInt(prune_setting, 0) > 1;
+    return SettingToInt(prune_setting, DEFAULT_PRUNE_TARGET_MiB) > 1;
 }
 
-//! Get pruning enabled value to show in GUI from bitcoin -prune setting.
+//! Get pruning enabled value to show in GUI from nits -prune setting.
 static Qt::CheckState PruneSettingAsTristate(const common::SettingsValue& prune_setting)
 {
-    switch (SettingToInt(prune_setting, 0)) {
+    switch (SettingToInt(prune_setting, DEFAULT_PRUNE_TARGET_MiB)) {
     case 0:
         return Qt::Unchecked;
     case 1:
@@ -177,11 +177,10 @@ static Qt::CheckState PruneSettingAsTristate(const common::SettingsValue& prune_
     }
 }
 
-//! Get pruning size value to show in GUI from bitcoin -prune setting. If
-//! pruning is not enabled, just show default recommended pruning size (2GB).
+//! Get pruning size value to show in GUI from nits -prune setting.
 static int PruneSizeAsMiB(const common::SettingsValue& prune_setting)
 {
-    int value = SettingToInt(prune_setting, 0);
+    int value = SettingToInt(prune_setting, DEFAULT_PRUNE_TARGET_MiB);
     return value > 1 ? value : DEFAULT_PRUNE_TARGET_MiB;
 }
 

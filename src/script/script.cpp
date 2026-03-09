@@ -362,7 +362,7 @@ std::pair<size_t, size_t> CScript::DatacarrierBytes(const size_t remaining_outpu
                 break;
             case OP_ENDIF:
                 if (0 == --inside_noop) {
-                    counted += it - data_began + 1;
+                    counted += it - data_began;
                 }
                 break;
             default: /* do nothing */;

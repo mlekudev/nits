@@ -3,20 +3,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 	 x="0px" y="0px" width="2.632in" height="1in"
 	 viewBox="-395 -8 1526 580">
-<!-- Designers: Kurtis Stirling, Blissmode, Skyler, and Steven Hay
-     License: MIT
--->
 	<style type="text/css"><![CDATA[
 		text {
-			font-family: "OCR-Bitcoin";
-			font-size: 170px;
+			font-family: sans-serif;
+			font-size: 320px;
 			fill: black;
 			text-anchor: left;
 		}
 	]]></style>
 	<g transform="scale(0.66) translate(-440, -80)">
-		<use xlink:href="bitcoinknots-logo.svg#logo" />
+		<use xlink:href="nits-logo.svg#logo" />
 	</g>
-    <text x="320" y="236" style="letter-spacing: -0.14em">Bitcoin</text>
-    <text x="308.5" y="455" style="font-size: 240px; letter-spacing: -0.13em">Knots</text>
+    <text x="320" y="400" style="letter-spacing: -0.05em">nits</text>
 </svg>

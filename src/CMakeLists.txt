@@ -208,6 +208,7 @@ if(ENABLE_WALLET)
       init/bitcoin-wallet.cpp
       wallet/wallettool.cpp
     )
+    set_target_properties(bitcoin-wallet PROPERTIES OUTPUT_NAME nits-wallet)
     add_windows_resources(bitcoin-wallet bitcoin-wallet-res.rc)
     target_link_libraries(bitcoin-wallet
       core_interface
@@ -343,6 +344,7 @@ if(BUILD_DAEMON)
     bitcoind.cpp
     init/bitcoind.cpp
   )
+  set_target_properties(bitcoind PROPERTIES OUTPUT_NAME nitsd)
   add_windows_resources(bitcoind bitcoind-res.rc)
   target_link_libraries(bitcoind
     core_interface
@@ -356,6 +358,7 @@ if(WITH_MULTIPROCESS AND BUILD_DAEMON)
     bitcoind.cpp
     init/bitcoin-node.cpp
   )
+  set_target_properties(bitcoin-node PROPERTIES OUTPUT_NAME nits-node)
   target_link_libraries(bitcoin-node
     core_interface
     bitcoin_node
@@ -396,6 +399,7 @@ target_link_libraries(bitcoin_cli
 # Bitcoin Core RPC client
 if(BUILD_CLI)
   add_executable(bitcoin-cli bitcoin-cli.cpp)
+  set_target_properties(bitcoin-cli PROPERTIES OUTPUT_NAME nits-cli)
   add_windows_resources(bitcoin-cli bitcoin-cli-res.rc)
   target_link_libraries(bitcoin-cli
     core_interface
@@ -411,6 +415,7 @@ endif()
 
 if(BUILD_TX)
   add_executable(bitcoin-tx bitcoin-tx.cpp)
+  set_target_properties(bitcoin-tx PROPERTIES OUTPUT_NAME nits-tx)
   add_windows_resources(bitcoin-tx bitcoin-tx-res.rc)
   target_link_libraries(bitcoin-tx
     core_interface
@@ -424,6 +429,7 @@ endif()
 
 if(BUILD_UTIL)
   add_executable(bitcoin-util bitcoin-util.cpp)
+  set_target_properties(bitcoin-util PROPERTIES OUTPUT_NAME nits-util)
   add_windows_resources(bitcoin-util bitcoin-util-res.rc)
   target_link_libraries(bitcoin-util
     core_interface
@@ -451,6 +457,7 @@ if(BUILD_UTIL_CHAINSTATE)
   add_executable(bitcoin-chainstate
     bitcoin-chainstate.cpp
   )
+  set_target_properties(bitcoin-chainstate PROPERTIES OUTPUT_NAME nits-chainstate)
   # TODO: The `SKIP_BUILD_RPATH` property setting can be deleted
   #       in the future after reordering Guix script commands to
   #       perform binary checks after the installation step.

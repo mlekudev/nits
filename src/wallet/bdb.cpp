@@ -193,10 +193,13 @@ bool BerkeleyEnvironment::Open(bilingual_str& err)
                          S_IRUSR | S_IWUSR);
     if (ret != 0) {
         LogWarning("BerkeleyEnvironment::Open: Error %d opening database environment: %s", ret, DbEnv::strerror(ret));
+        FILE* error_file = nullptr;
+        dbenv->get_errfile(&error_file);
         int ret2 = dbenv->close(0);
         if (ret2 != 0) {
             LogWarning("BerkeleyEnvironment::Open: Error %d closing failed database environment: %s", ret2, DbEnv::strerror(ret2));
         }
+        if (error_file) fclose(error_file);
         Reset();
         err = strprintf(_("Error initializing wallet database environment %s!"), fs::quoted(fs::PathToString(Directory())));
         if (ret == DB_RUNRECOVERY) {

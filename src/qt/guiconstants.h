@@ -50,13 +50,13 @@ static const int TOOLTIP_WRAP_THRESHOLD = 80;
 /* Number of frames in spinner animation */
 #define SPINNER_FRAMES 36
 
-#define QAPP_ORG_NAME "Bitcoin"
-#define QAPP_ORG_DOMAIN "bitcoin.org"
-#define QAPP_APP_NAME_DEFAULT "Bitcoin-Qt"
-#define QAPP_APP_NAME_TESTNET "Bitcoin-Qt-testnet"
-#define QAPP_APP_NAME_TESTNET4 "Bitcoin-Qt-testnet4"
-#define QAPP_APP_NAME_SIGNET "Bitcoin-Qt-signet"
-#define QAPP_APP_NAME_REGTEST "Bitcoin-Qt-regtest"
+#define QAPP_ORG_NAME "nits"
+#define QAPP_ORG_DOMAIN "github.com/mlekudev/nits"
+#define QAPP_APP_NAME_DEFAULT "nits-qt"
+#define QAPP_APP_NAME_TESTNET "nits-qt-testnet"
+#define QAPP_APP_NAME_TESTNET4 "nits-qt-testnet4"
+#define QAPP_APP_NAME_SIGNET "nits-qt-signet"
+#define QAPP_APP_NAME_REGTEST "nits-qt-regtest"
 
 /* One mebibyte (MiB) in bytes */
 static constexpr uint64_t MiB_BYTES{1024 * 1024};
@@ -65,6 +65,6 @@ static constexpr uint64_t MiB_BYTES{1024 * 1024};
 static constexpr uint64_t GB_BYTES{1000000000};
 
 // Default prune target displayed in GUI.
-static constexpr int DEFAULT_PRUNE_TARGET_MiB{1907};
+static constexpr int DEFAULT_PRUNE_TARGET_MiB{2048};
 
 #endif // BITCOIN_QT_GUICONSTANTS_H

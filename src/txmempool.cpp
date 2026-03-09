@@ -600,14 +600,16 @@ void CTxMemPool::removeUnchecked(txiter it, MemPoolRemovalReason reason)
 
     for (auto& vSPK : it->mapSPK) {
         const uint160& SPKKey = vSPK.first;
-        if (mapUsedSPK[SPKKey].first == &tx) {
-            mapUsedSPK[SPKKey].first = NULL;
+        auto spk_it = mapUsedSPK.find(SPKKey);
+        if (spk_it == mapUsedSPK.end()) continue;
+        if (spk_it->second.first == &tx) {
+            spk_it->second.first = nullptr;
         }
-        if (mapUsedSPK[SPKKey].second == &tx) {
-            mapUsedSPK[SPKKey].second = NULL;
+        if (spk_it->second.second == &tx) {
+            spk_it->second.second = nullptr;
         }
-        if (!(mapUsedSPK[SPKKey].first || mapUsedSPK[SPKKey].second)) {
-            mapUsedSPK.erase(SPKKey);
+        if (!spk_it->second.first && !spk_it->second.second) {
+            mapUsedSPK.erase(spk_it);
         }
     }
 

@@ -39,7 +39,7 @@ util::Result<void> ApplyArgsManOptions(const ArgsManager& args, BlockManager::Op
     if (auto value{args.GetBoolArg("-blocksxor")}) opts.use_xor = *value;
 
     // block pruning; get the amount of disk space (in MiB) to allot for block & undo files
-    int64_t nPruneArg{args.GetIntArg("-prune", opts.prune_target)};
+    int64_t nPruneArg{args.GetIntArg("-prune", kernel::DEFAULT_PRUNE_TARGET_MiB)};
     if (const auto prune_parsed = ParsePruneOption(nPruneArg, "Prune")) {
         opts.prune_target = *prune_parsed;
     } else {

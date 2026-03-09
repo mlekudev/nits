@@ -197,7 +197,7 @@ public:
     // Stream subset
     //
     bool eof() const             { return size() == 0; }
-    int in_avail() const         { return size(); }
+    size_type in_avail() const   { return size(); }
 
     void read(Span<value_type> dst)
     {
